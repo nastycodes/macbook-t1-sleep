@@ -3,6 +3,11 @@
 # Wi-Fi chip of the MacBookPro14,2 (BCM43602) can stop answering after sleep
 # and then keeps the Mac from sleeping again, so its driver is taken out
 # before and started afresh after. If it can't be, the Mac sleeps anyway.
+#
+# The T1 (USB 05ac:8600: Touch Bar, light sensor, camera) counts as a
+# keyboard, so the kernel lets it wake the Mac, and it seems to do so
+# unasked. That is switched off before each sleep, as the driver switches it
+# on again when it starts. Keyboard, power button and lid still wake the Mac.
 root=${T1_TEST_ROOT:-}
 modprobe=${T1_TEST_MODPROBE:-modprobe}
 mark=$root/run/macbook-t1-sleep-wifi
@@ -10,6 +15,10 @@ mark=$root/run/macbook-t1-sleep-wifi
 case $1 in
 pre)
     [ "$(cat "$root/sys/class/dmi/id/product_name" 2>/dev/null)" = MacBookPro14,2 ] || exit 0
+    for dev in "$root"/sys/bus/usb/devices/*; do
+        [ "$(cat "$dev/idVendor" 2>/dev/null):$(cat "$dev/idProduct" 2>/dev/null)" = 05ac:8600 ] || continue
+        echo disabled > "$dev/power/wakeup" || echo "macbook-t1-sleep: the T1 may still wake the Mac" >&2
+    done
     for dev in "$root"/sys/bus/pci/drivers/brcmfmac/*:*; do
         [ "$(cat "$dev/device" 2>/dev/null)" = 0x43ba ] || continue
         : > "$mark"

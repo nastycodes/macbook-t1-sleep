@@ -1,3 +1,9 @@
+macbook-t1-sleep (0.1.1) trixie; urgency=medium
+
+  * The T1 chip no longer wakes the Mac by itself.
+
+ -- nastycodes <114428134+nastycodes@users.noreply.github.com>  Fri, 25 Dec 2026 05:30:00 +0000
+
 macbook-t1-sleep (0.1.0) trixie; urgency=medium
 
   * First release, for MacBookPro14,2.
