@@ -1,0 +1,18 @@
+Source: macbook-t1-sleep
+Section: admin
+Priority: optional
+Maintainer: nastycodes <114428134+nastycodes@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: macbook-t1-sleep
+Architecture: all
+Depends: ${misc:Depends}, kmod, systemd, udev
+Description: Sleep that wakes up again on the MacBookPro14,2
+ On the 13-inch MacBook Pro of 2017 with Touch Bar, the SSD stops answering
+ after sleep and the Wi-Fi can fail. This keeps the SSD from losing all
+ power, uses light sleep (s2idle), and unloads the Wi-Fi driver while the
+ Mac is asleep.
+ .
+ Does nothing on any other computer.

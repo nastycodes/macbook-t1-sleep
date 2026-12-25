@@ -1,0 +1,24 @@
+#!/bin/sh
+# systemd runs this before ($1 = pre) and after (post) every sleep. The
+# Wi-Fi chip of the MacBookPro14,2 (BCM43602) can stop answering after sleep
+# and then keeps the Mac from sleeping again, so its driver is taken out
+# before and started afresh after. If it can't be, the Mac sleeps anyway.
+root=${T1_TEST_ROOT:-}
+modprobe=${T1_TEST_MODPROBE:-modprobe}
+mark=$root/run/macbook-t1-sleep-wifi
+
+case $1 in
+pre)
+    [ "$(cat "$root/sys/class/dmi/id/product_name" 2>/dev/null)" = MacBookPro14,2 ] || exit 0
+    for dev in "$root"/sys/bus/pci/drivers/brcmfmac/*:*; do
+        [ "$(cat "$dev/device" 2>/dev/null)" = 0x43ba ] || continue
+        : > "$mark"
+        "$modprobe" -r brcmfmac_wcc brcmfmac || echo "macbook-t1-sleep: the Wi-Fi driver could not be unloaded" >&2
+        break
+    done ;;
+post)
+    [ -e "$mark" ] || exit 0
+    rm -f "$mark"
+    "$modprobe" brcmfmac || echo "macbook-t1-sleep: the Wi-Fi driver did not load" >&2 ;;
+esac
+exit 0

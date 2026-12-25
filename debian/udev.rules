@@ -1,0 +1,7 @@
+# Sleep on the MacBookPro14,2. Its Apple SSD doesn't answer any more once it
+# has lost all power (D3cold) in sleep, so it is kept from that. Light sleep
+# (s2idle) is what this was tested with; the kernel would pick deep.
+ACTION=="remove", GOTO="macbook_t1_sleep_end"
+ATTR{[dmi/id]product_name}!="MacBookPro14,2", GOTO="macbook_t1_sleep_end"
+SUBSYSTEM=="pci", ATTR{vendor}=="0x106b", ATTR{device}=="0x2003", ATTR{d3cold_allowed}="0", RUN+="/bin/sh -c 'echo s2idle > /sys/power/mem_sleep'"
+LABEL="macbook_t1_sleep_end"

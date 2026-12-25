@@ -1,0 +1,8 @@
+#!/bin/sh
+# The SSD and the kind of sleep go back to the kernel's own with a restart.
+set -e
+if [ "$1" = remove ] && [ -e /run/udev/control ]; then
+    udevadm control --reload || true
+fi
+#DEBHELPER#
+exit 0

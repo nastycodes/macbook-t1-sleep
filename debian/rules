@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+DEST := debian/macbook-t1-sleep
+
+%:
+	dh $@
+
+override_dh_auto_test:
+	sh tests/sleep-hook-test.sh
+
+override_dh_auto_install:
+	install -D -m644 debian/udev.rules $(DEST)/usr/lib/udev/rules.d/60-macbook-t1-sleep.rules
+	install -D -m755 debian/sleep-hook $(DEST)/usr/lib/systemd/system-sleep/macbook-t1-sleep

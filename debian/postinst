@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ] && [ -e /run/udev/control ]; then
+    udevadm control --reload || true
+    udevadm trigger --action=change --subsystem-match=pci --attr-match=vendor=0x106b --attr-match=device=0x2003 || true
+fi
+#DEBHELPER#
+exit 0
